@@ -1,5 +1,7 @@
 # Compose resources missing with Kotlin 2.5.0 Swift export (`swiftPackageIntegration`)
 
+Reported as [CMP-11281](https://youtrack.jetbrains.com/issue/CMP-11281).
+
 A minimal reproducer: Compose Multiplatform resources don't reach an iOS app that consumes a Kotlin module
 through Swift export's generated Swift package. Reading any resource on iOS throws `MissingResourceException`.
 
