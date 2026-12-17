@@ -1,0 +1,9 @@
+.gradle/
+.kotlin/
+build/
+shared/SwiftPackage/
+app/ReproApp.xcodeproj/
+app/dd/
+consumer/dd/
+consumer/.swiftpm/
+consumer/.derived_data/

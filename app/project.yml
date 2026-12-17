@@ -1,0 +1,31 @@
+name: ReproApp
+options:
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  Debug:
+    path: ../shared/SwiftPackage/Debug
+targets:
+  ReproApp:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: Debug
+        product: ReproLibrary
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: repro.cmp.resources.app
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    postBuildScripts:
+      - name: Copy Compose resources (workaround, opt-in)
+        basedOnDependencyAnalysis: false
+        script: |
+          # Workaround: Compose reads <App>.app/compose-resources/composeResources/<package>/...
+          if [ "${COPY_COMPOSE_RESOURCES:-NO}" = "YES" ]; then
+            SRC="$SRCROOT/../shared/build/kotlin-multiplatform-resources/aggregated-resources/${COMPOSE_RESOURCES_TARGET}/composeResources"
+            DST="$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/compose-resources/composeResources"
+            mkdir -p "$DST" && rsync -a --delete "$SRC/" "$DST/"
+          fi
